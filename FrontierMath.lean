@@ -8,6 +8,7 @@ import FrontierMath.OeisA391636
 import FrontierMath.OeisA394429
 import FrontierMath.OeisA395562
 import FrontierMath.OeisA396959
+import FrontierMath.OeisA397524
 import FrontierMath.OeisA397816
 import FrontierMath.OeisA398342
 import FrontierMath.OeisA398713Pratt
