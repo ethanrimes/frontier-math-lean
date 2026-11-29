@@ -115,3 +115,33 @@ $$
  \ge \tfrac34-\tfrac52\log(4/3)-o(1)\ge\tfrac1{48}-o(1).
 $$
 The last bound uses $\log(4/3)=\int_1^{4/3}dx/x\le 7/24$, obtained by integrating the chord above the convex function $1/x$. Both cases give a contradiction for sufficiently large $k$. This proves the proposition.
+
+## A quantitative bound on the common divisor
+
+**Theorem.** Let $M(x,k)=\operatorname{lcm}(x+1,\ldots,x+k)$. For every sufficiently large $k$, if
+$$
+ 0\le n,\qquad k\le d=m-n\le k^{13/8},\qquad m\ge k^{7/4},
+$$
+then
+$$
+ \frac{M(m,k)}{\gcd(M(n,k),M(m,k))}\ \ge\ k^{k/1000}. \tag{10}
+$$
+This statement concerns every pair in the indicated range. It gives a lower bound on the factor of the later LCM lost on taking the gcd. Together with the prime-gap estimate for a hypothetical collision, (10) also gives the proposition at the start of the note.
+
+**Proof.** Write $G=\gcd(M(n,k),M(m,k))$. Every prime power dividing $G$ occurs in both original intervals. Consequently $G$ divides the LCM of the $r=2k-1$ positive differences, as in (1). Using (2) on this interval gives $G\le \lambda_r(2d)^r/r!$. Since $r!\ge(r/e)^r$, $\log\lambda_r=O(r)$, and $k\le d$, this implies
+$$
+ \log G\le 2k\log(d/k)+O(k).
+$$
+Indeed $2d/r=(d/k)(2k/r)$, $\log(2k/r)=O(1/k)$, and $r\le 2k$. Independently (2) on the later interval gives $\log M(m,k)\ge (\beta-1)k\log k$ with $\beta=\log m/\log k$.
+
+If $d\le k^{4/3}$, these estimates yield $\log(M(m,k)/G)\ge (3/4-2/3)k\log k-O(k)$. If $\beta\ge 9/4+1/500$, the bound $d\le k^{13/8}$ gives $\log G\le(5/4)k\log k+O(k)$, so the saving is at least $(1/500)k\log k-O(k)$. Both cases imply (10) for large $k$.
+
+It remains to treat $k^{4/3}<d\le k^{13/8}$ and $7/4\le\beta<9/4+1/500$. Use the same $P$ and $u$ as before. We have $d/P\to\infty$ since $P\le k^{9/8+1/1000}(\log k)^2$, and $d/m\le k^{-1/8}$. These are the only separation and relative-size hypotheses used to bound (7)–(9), apart from $d\le k^{13/8}$ and the displayed choice of $P$. In particular, every prime divisor of $G$ has the two multipliers required for (9). Repeating the three prime ranges therefore gives
+$$
+ \frac{\log G}{k\log k}\le 4u+\tfrac52\log(1+8u/3)+o(1).
+$$
+When $\beta\le2$ this is $o(1)$ against a lower bound $\beta-1\ge3/4$ for $\log M(m,k)/(k\log k)$. Otherwise $\beta=2+2u$ and $u\le1/8+1/1000$. Define $F(u)=1-2u-(5/2)\log(1+8u/3)$. We proved $F(1/8)\ge1/48$ above. For $u\ge0$, $-(2+20/3)\le F'(u)<0$, giving
+$$
+ F(u)\ge \frac1{48}-\frac{2+20/3}{1000}>\frac1{1000}.
+$$
+The difference of the two logarithms is consequently at least $(1/1000)k\log k$ for sufficiently large $k$, uniformly in this last range as well. Exponentiating proves (10). The proof of (10) uses Brun–Titchmarsh and $\psi(x)=O(x)$; it does not require a theorem on primes in intervals of length $x^{21/40}$.

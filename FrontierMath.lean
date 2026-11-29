@@ -1,3 +1,5 @@
 import FrontierMath.LcmWindow
 import FrontierMath.OeisA251758
+import FrontierMath.OeisA251758Insertion
+import FrontierMath.OeisA251758Steps
 import FrontierMath.KnownPackings
