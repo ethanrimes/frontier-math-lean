@@ -1,0 +1,1 @@
+../../FrontierMath/OeisA400474.lean

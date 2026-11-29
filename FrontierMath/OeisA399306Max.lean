@@ -285,6 +285,15 @@ private lemma offPeak_iff (n j : ℕ) (hn : 2*j+1 ≤ n) :
     refine ⟨hn,fun a b hab => ?_⟩
     exact (balance n a b hab).trans ((peak n j hn hl hu _ hab).trans_eq (walk_odd n j))
 
+/-- Weak local comparisons at a globally maximizing off-diagonal entry. -/
+theorem bounds_of_offPeak {n j : ℕ} (h : IsOffPeak n j) :
+    (n+1-2*(j+1))^2 ≤ (j+1)*(n+1-(j+1)) ∧
+      (j+1)*(n+1-(j+1)) ≤ (n+1-2*(j+1)+1)^2 := by
+  have hn := h.1
+  simpa only [show n+1-2*(j+1)=n-(2*j+1) by omega,
+    show n-(2*j+1)+1=n-2*j by omega, show n+1-(j+1)=n-j by omega,
+    denom,Nat.mul_comm (j+1)] using (offPeak_iff n j hn).mp h
+
 private lemma equal_previous (n j : ℕ) (hn : 2*j+1 ≤ n) :
     score n j (j+1) = score n j j ↔ denom n j = (n-2*j)^2 := by
   have h := walk_step n (2*j) (by omega)
