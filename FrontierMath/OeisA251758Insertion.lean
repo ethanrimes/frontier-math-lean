@@ -1,5 +1,5 @@
 import Init.Data.Rat.Lemmas
-import Lean.Elab.Tactic.Omega
+import FrontierMath.OeisA251758Order
 
 namespace FrontierMath.A251758
 
@@ -119,5 +119,51 @@ theorem adjacentReciprocal_insert_bounds {p x : Nat} (hp : 0 < p) (ys : List Nat
       · exact Rat.add_lt_add_left.mpr bounds.1
       · rw [Rat.add_assoc]
         exact Rat.add_le_add_left.mpr bounds.2
+
+private theorem reciprocalProduct_mul_square {n u v : Nat} (hn : 0 < n)
+    (hu : u ∣ n) (hv : v ∣ n) :
+    reciprocalProduct u v * ((n : Rat) * n) = (↑((n / u) * (n / v)) : Rat) := by
+  have equality : n * n = u * v * ((n / u) * (n / v)) := by
+    calc
+      _ = (u * (n / u)) * (v * (n / v)) := by rw [Nat.mul_div_cancel' hu, Nat.mul_div_cancel' hv]
+      _ = _ := by ac_rfl
+  have castEquality : (n : Rat) * n = (u : Rat) * v * (↑((n / u) * (n / v)) : Rat) := by
+    simpa only [Rat.natCast_mul] using congrArg (fun x : Nat => (x : Rat)) equality
+  rw [castEquality]
+  exact scale_reciprocal
+    (Ne.symm (Rat.ne_of_lt (Rat.mul_pos
+      (Rat.natCast_lt_natCast.mpr (Nat.pos_of_dvd_of_pos hu hn))
+      (Rat.natCast_lt_natCast.mpr (Nat.pos_of_dvd_of_pos hv hn)))))
+
+private theorem adjacentReciprocal_mul_square {n : Nat} (hn : 0 < n) (xs : List Nat)
+    (hxs : ∀ d ∈ xs, d ∣ n) :
+    adjacentReciprocal xs * ((n : Rat) * n) =
+      (↑(adjacentSum (xs.map (n / ·))) : Rat) := by
+  match xs with
+  | [] => simp [adjacentReciprocal, adjacentSum, Rat.zero_mul]
+  | [u] => simp [adjacentReciprocal, adjacentSum, Rat.zero_mul]
+  | u :: v :: vs =>
+    have hu := hxs u List.mem_cons_self
+    have hv := hxs v (List.mem_cons_of_mem _ List.mem_cons_self)
+    have htail : ∀ d ∈ v :: vs, d ∣ n :=
+      fun d hd => hxs d (List.mem_cons_of_mem _ hd)
+    simp only [adjacentReciprocal, Rat.add_mul, List.map_cons, adjacentSum, Rat.natCast_add]
+    rw [reciprocalProduct_mul_square hn hu hv]
+    have h := adjacentReciprocal_mul_square hn (v :: vs) htail
+    simp only [List.map_cons] at h
+    rw [h, Rat.natCast_mul]
+
+/-- The reciprocal sum on the ordered divisors is the original adjacent
+divisor product sum divided by the square of the input. -/
+theorem adjacentReciprocal_divisors_mul_square {n : Nat} (hn : 0 < n) :
+    adjacentReciprocal (divisorsList n) * ((n : Rat) * n) =
+      (↑(adjacentSum (divisorsList n)) : Rat) := by
+  have h := adjacentReciprocal_mul_square hn (divisorsList n)
+    (fun _ hd => (mem_divisorsList hn).mp hd)
+  calc
+    _ = (↑(adjacentSum ((divisorsList n).map (n / ·))) : Rat) := h
+    _ = (↑(adjacentSum ((divisorsList n).map (n / ·)).reverse) : Rat) := by
+      rw [adjacentSum_reverse]
+    _ = _ := by rw [divisorsList_complement_reverse hn]
 
 end FrontierMath.A251758
