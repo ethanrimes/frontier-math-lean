@@ -4,6 +4,7 @@ import FrontierMath.OeisA251758PrefixStep
 import FrontierMath.KnownPackings
 import FrontierMath.OeisA401272Total
 import FrontierMath.PowerSumPairs
+import FrontierMath.OeisA386776
 import FrontierMath.OeisA391636
 import FrontierMath.OeisA394429
 import FrontierMath.OeisA395562
