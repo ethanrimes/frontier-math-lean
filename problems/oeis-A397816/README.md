@@ -32,3 +32,5 @@ On November 29, 2026, we checked OEIS, the author's v2 and v3 papers and compani
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA397816`. The principal declaration is `forced_length_tends_to_infinity`. [Lean source](Proof.lean)
+
+[A397816 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A397/A397816.seq)

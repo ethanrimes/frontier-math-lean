@@ -102,3 +102,5 @@ Run `lake env lean FrontierMath/OeisA391636.lean` from the project root.
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA391636`. The principal declaration is `fixed_points`. [Lean source](Proof.lean)
+
+[A391636 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A391/A391636.seq)

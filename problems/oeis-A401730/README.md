@@ -26,3 +26,5 @@ The nine common smaller entries are 1, 2, 10, 15, 225, 5,005, 25,050,025, 4,340,
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA401730`. The declaration `FrontierMath.OeisA401730.first_difference_at_index_10` certifies the witness, the equal sets of smaller entries, their cardinality, and the existence of a later A401732 entry. The finite search is split across four modules and checked by Lean's kernel with `decide +kernel`. [Lean theorem](Proof.lean) [Finite checker](OeisA401730Certificate.lean)
+
+[A401730 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A401/A401730.seq) · [A401732 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A401/A401732.seq)

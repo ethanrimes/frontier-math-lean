@@ -61,3 +61,5 @@ plus the singleton labels −259, −243, −235, 267, 275, and 291.
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.PowerSumPairs`. [Lean source](Proof.lean)
+
+[A352178 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A352/A352178.seq)

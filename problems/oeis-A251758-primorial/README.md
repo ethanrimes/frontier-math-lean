@@ -58,3 +58,5 @@ Lean verifies the [single-insertion inequality](../../FrontierMath/OeisA251758In
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA251758PrefixStep`. [Lean source](Proof.lean)
+
+[A251758 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A251/A251758.seq)

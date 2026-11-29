@@ -22,3 +22,5 @@ Now take S to consist of all prime factors at least 107. It contains 107. One of
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA398342`. The principal declaration is `divisor_sum_counterexample`. [Lean source](Proof.lean)
+
+[A398342 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A398/A398342.seq)

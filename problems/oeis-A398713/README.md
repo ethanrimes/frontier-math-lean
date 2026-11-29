@@ -39,3 +39,5 @@ The November 29, 2026 check reviewed the OEIS entry and the cited paper's sectio
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA398713Pratt`. The principal declarations are `linearPerfect83`, `linearPerfect56`, `two_linearPerfect21`. [Lean source](Proof.lean)
+
+[A398713 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A398/A398713.seq)

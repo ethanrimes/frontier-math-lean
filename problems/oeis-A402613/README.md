@@ -23,3 +23,5 @@ A search on 2026-11-29 for both sequence identifiers, inventory-triangle row sum
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA402613`. The principal declarations are `quadratic_bounds`, `prefix_bounds`, `rowSum_le`. [Lean source](Proof.lean)
+
+[A402613 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A402/A402613.seq)

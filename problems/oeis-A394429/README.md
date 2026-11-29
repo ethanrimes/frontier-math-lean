@@ -36,3 +36,5 @@ The discovery search used the leading and trailing digits as an itinerary. Compo
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA394429`. The principal declaration is `seven_cycle_family`. [Lean source](Proof.lean)
+
+[A394429 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A394/A394429.seq)

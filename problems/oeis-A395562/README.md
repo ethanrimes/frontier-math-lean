@@ -59,3 +59,5 @@ The one-based index is formalized by taking the $(n-1)$th element of the zero-ba
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA395562`. The principal declaration is `fixed_points`. [Lean source](Proof.lean)
+
+[A395562 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A395/A395562.seq)

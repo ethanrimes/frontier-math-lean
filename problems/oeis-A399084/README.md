@@ -54,3 +54,5 @@ Run `lake env lean FrontierMath/OeisA399084.lean` from the project root.
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA399084`. The principal declarations are `block_length_conjecture`, `maximal_blocks`, `blocks_cover`. [Lean source](Proof.lean)
+
+[A399084 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A399/A399084.seq)

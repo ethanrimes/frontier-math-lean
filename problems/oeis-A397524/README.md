@@ -51,3 +51,5 @@ lake env leanchecker --fresh FrontierMath.OeisA397524
 ## Prior-publication check
 
 On November 29, 2026, we searched the sequence ID, the exact three-power condition, simultaneous sums of digits of polynomial values, and public proof repositories. We found the OEIS open question and related work on other sets of exponents. A 2015 discussion studies equalities starting at the first power and gives a probabilistic argument. We found no public infinitude proof for the stated square, cube and fourth-power condition with a nonzero units digit. [OEIS source](https://oeis.org/A397524) · [Related discussion](https://math.stackexchange.com/questions/1103930/) · [Related digit-sum paper](https://arxiv.org/abs/1001.4170)
+
+[A397524 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A397/A397524.seq)

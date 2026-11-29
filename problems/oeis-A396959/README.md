@@ -51,3 +51,5 @@ The search chose u divisible by a high power of 2 and v = |3ᵇ−u|. This force
 ## Checking the result
 
 From the repository root, run `lake build FrontierMath.OeisA396959`. The principal declarations are `realizes_5`, `realizes_10`, `realizes_12`, `realizes_15`, `realizes_20`. [Lean source](Proof.lean)
+
+[A396959 as checked](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A396/A396959.seq)
