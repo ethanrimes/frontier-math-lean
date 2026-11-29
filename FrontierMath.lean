@@ -21,6 +21,7 @@ import FrontierMath.OeisA399306
 import FrontierMath.OeisA094291Ties
 import FrontierMath.OeisA276886
 import FrontierMath.OeisA400474
+import FrontierMath.OeisA400888Partial
 import FrontierMath.OeisA399084
 import FrontierMath.OeisA399610
 import FrontierMath.OeisA401730
