@@ -1,52 +1,43 @@
-# frontier-math-lean
+# Frontier Math in Lean
 
-A research project for surveying open problems, searching for exact certificates, and verifying mathematical results in Lean.
+This project searches public open problems for proofs and counterexamples. The tables track the exact question answered, its original source, the extent of Lean verification, and what remains open. Each problem folder contains the mathematical argument and a route to reproduce the result.
 
-## Further OEIS questions proved in Lean
+## Solved questions
 
-**Two Hamiltonian paths force a long alternating path.** For every pair of Hamiltonian paths on the same $n$ vertices, one blue and one red, a simple path with alternating colors reaches more than $r+1$ vertices whenever $n>2\cdot5^r$. This answers Alejandro Lizardi's main open question about divergence and leaves the proposed $\Theta(\sqrt n)$ rate open. [Original question](https://oeis.org/A397816) · [Proof](research/oeis-a397816.md) · [Lean theorem](FrontierMath/OeisA397816.lean)
-
-| Question | Result | Proof |
+| Problem and source | Result | Proof and verification |
 |---|---|---|
-| [A391636](https://oeis.org/A391636) · Which integers are fixed by the digit-deletion sum? | Exactly $0$, $36\cdot10^k$, and $1314\cdot10^k$ for $k\ge0$. | [Argument](research/oeis-a391636.md) · [Lean](FrontierMath/OeisA391636.lean) |
-| [A394429](https://oeis.org/A394429) · Can the digit map have cycles longer than six? | There are infinitely many cycles of exact length seven. Each number in the first constructed cycle has 285,146 digits. | [Construction](research/oeis-a394429.md) · [Lean](FrontierMath/OeisA394429.lean) |
-| [A396959](https://oeis.org/A396959) · Can further prime-factor gaps occur in shifted Pythagorean triples? | Five further values of $s$ occur: 5, 10, 12, 15 and 20. They give target hypotenuses 37, 53, 65, 73 and 97 respectively. | [Witnesses](research/oeis-a396959.md) · [Lean](FrontierMath/OeisA396959.lean) |
-| [A398342](https://oeis.org/A398342) · Must every smaller prime factor of the least term divisible by $p$ divide $p-1$? | The least term divisible by 107 has a prime factor below 107 that fails to divide 106. The proof uses the original divisor-radical sum. | [Argument and interpretation](research/oeis-a398342.md) · [Lean](FrontierMath/OeisA398342.lean) |
-| [A399610](https://oeis.org/A399610) · Are there infinitely many terms? | Yes. A Pell recurrence constructs a term above every bound with both neighboring integers composite. One term is 64,129,416,966. | [Argument](research/oeis-a399610.md) · [Lean](FrontierMath/OeisA399610.lean) |
-| [A399084](https://oeis.org/A399084) · What are the lengths of the maximal decreasing runs? | Five initial singletons are followed by runs of lengths $m,1,m,1$ for each $m=2,3,\ldots$. | [Argument](research/oeis-a399084.md) · [Lean](FrontierMath/OeisA399084.lean) |
-| [A402613](https://oeis.org/A402613) · How fast do the triangular inventory row sums grow? | Their order is $\Theta(n^2)$. Explicit two-sided bounds leave open whether the ratio to $n^2$ converges. | [Argument](research/oeis-a402613.md) · [Lean](FrontierMath/OeisA402613.lean) |
+| **Alternating paths in two Hamiltonian paths** · [Lizardi's main open question](https://github.com/alejlizardi/Periapsis_papers/blob/88743c93101d3992957889e5101ba10abe848aca/union-two-hamiltonian-paths-v3/union_two_hamiltonian_paths_v3.tex#L1215-L1231) · [OEIS A397816](https://oeis.org/A397816) | The minimum possible longest alternating simple path tends to infinity. If $n>2\cdot5^r$, every pair of orders forces a path on more than $r+1$ vertices. The proposed order $\sqrt n$ remains open. | [Proof in Lean](problems/oeis-A397816/) |
+| **Consecutive largest proper divisors** · [OEIS A399610](https://oeis.org/A399610) | A Pell recurrence gives infinitely many terms with both neighbors composite. At $k=64{,}129{,}416{,}966$ the square roots are 211,874 and 203,042. | [Proof in Lean](problems/oeis-A399610/) |
+| **Fixed points of the digit-deletion sum** · [OEIS A391636](https://oeis.org/A391636) | The fixed points are exactly 0 and the two families $36\cdot10^k$ and $1314\cdot10^k$, for $k\ge0$. | [Proof in Lean](problems/oeis-A391636/) |
+| **Cycles longer than six in a digit map** · [OEIS A394429](https://oeis.org/A394429) | There are infinitely many cycles of exact length seven. The numbers in the first constructed cycle each have 285,146 digits. | [Construction and Lean proof](problems/oeis-A394429/) |
+| **Decreasing runs of a greedy sequence** · [OEIS A399084](https://oeis.org/A399084) | Five singleton runs are followed by the four lengths $m,1,m,1$ for every $m=2,3,\ldots$. The proof checks maximality and covers every index. | [Proof in Lean](problems/oeis-A399084/) |
+| **Growth of inventory-triangle row sums** · [OEIS A402613](https://oeis.org/A402613) | The sums have order $\Theta(n^2)$. The explicit bounds leave open whether the ratio to $n^2$ converges. | [Proof in Lean](problems/oeis-A402613/) |
+| **Least odd minimum sum of distinct abundant numbers** · [OEIS A401272](https://oeis.org/A401272) | The least odd term is 118,965, attained at index 239. The previously recorded upper bound was 159,075. | [Proof in Lean and independent computation](problems/oeis-A401272/) |
+| **Additional gaps for shifted Pythagorean triples** · [OEIS A396959](https://oeis.org/A396959) | Five further values of $s$ occur. Values 5, 10, 12, 15 and 20 give target hypotenuses 37, 53, 65, 73 and 97. Infinitude remains open. | [Five witnesses verified in Lean](problems/oeis-A396959/) |
+| **Smaller prime factors of the least eligible multiple** · [OEIS A398342](https://oeis.org/A398342) | For $p=107$ the least eligible multiple has a prime factor below $p$ that does not divide $p-1$. This disproves the prime-factor interpretation of the observation. | [Interpretation and Lean proof](problems/oeis-A398342/) |
+| **Existence of linear-perfect numbers** · [OEIS A398713](https://oeis.org/A398713) | Both $T(8,3)$ and $T(5,6)$ exist. There is also a second $(2x+1)$-perfect integer besides 8. The exact minima of the first two cells remain open. | [Witnesses and primality proofs in Lean](problems/oeis-A398713/) |
+| **Wilson's primorial-ratio conjecture** · [OEIS A251758](https://oeis.org/A251758) | Every positive $k$ occurs on a product of consecutive primes beginning with the first prime at least $k$. | [Written proof, Lean lemmas and exact finite check](problems/oeis-A251758-primorial/) |
 
-## The least odd term of OEIS A401272
+## Progress on problems that remain open
 
-Bernard Schott asked for the least odd number in a sequence of minimum sums of distinct abundant numbers. It is **118,965**, attained at index **239**. The Lean proof gives a representation, rules out every smaller eligible sum at that index, and proves the lower bound for every odd term in the infinite sequence. The OEIS entry recorded an upper bound of 159,075. [Original question](https://oeis.org/A401272) · [Lean theorem](FrontierMath/OeisA401272.lean) · [Proof and reproduction](research/oeis-a401272.md)
+| Problem and source | What the project established | What remains |
+|---|---|---|
+| **Equal LCMs of disjoint intervals** · [Erdős #677](https://www.erdosproblems.com/677) | For sufficiently large block length $k$, equality forces the starts to differ by more than $k^{13/8}$. The written argument improves the cited gap exponent. Lean verifies its difference-window divisibility lemma. | Existence of any equal-LCM pair. [Proof and comparison](problems/erdos-677/) |
+| **Maximum number of power-of-two pair sums** · [OEIS A352178](https://oeis.org/A352178) | For 117 integers the lower bound in the source's construction table improves from 357 to 358 pairs. For 248 integers it improves from 883 to 885. Lean verifies both witnesses. | Matching upper bounds. [Constructions](problems/oeis-A352178/) |
+| **Five-point packings on 27 points** · [Brouwer's constant-weight code table](https://aeb.win.tue.nl/codes/Andw.html#d8) | A hypothetical 32-block packing has no automorphism of order three. A written orbit argument reduces to incidence counts whose incompatibility Lean checks. | Decide between 31 and 32 blocks. [Symmetry exclusion](problems/packing-27-8-5/) |
 
-## Wilson’s primorial-ratio conjecture
+## Survey and prior work
 
-For each positive integer $k$, some product of consecutive primes beginning at the least prime at least $k$ has A251758 value $k$. The proof bounds the change when adjoining one prime, uses explicit prime estimates to show that a prefix crosses the desired threshold, and checks the finite range with exact integer arithmetic. This broader existence result is independent of finding the earliest input with value 8. Lean verifies the [insertion bounds](FrontierMath/OeisA251758Insertion.lean) and the [floor-crossing criterion](FrontierMath/OeisA251758Steps.lean). The proof combines these ideas with a computational check and published estimates. [Proof](research/oeis-a251758-primorial-ratios.md) · [Finite check](tools/check_a251758_ratios.py).
+GPT-6.2 Sol screened candidates and searched for witnesses. GPT-6.2 Astra pursued selected problems and checked arguments. The [survey](research/survey.md) and [catalog](research/catalog.csv) record the broader search, including Erdős #128 and #699, the Hall-ratio target, the other weight-five packings, and the [nine-dimensional snake search](tools/snake_search.md). Each published result should be read alongside the prior-publication check in its problem folder. Public search cannot establish priority over unpublished or unindexed work.
 
-## Lean verification of OEIS A251758
+We found an existing public proof that the first occurrence of 8 in A251758 is 35,336,848,261. Pablo Santana Torres published it on November 25, 2026. Our earlier independent formalization is recorded for provenance. [Earlier public proof](https://github.com/pablodrake/oeis-a251758) · [Independent verification](research/oeis-a251758.md)
 
-The first occurrence of 8 in OEIS A251758 is **35,336,848,261**. Pablo Santana Torres published a Lean proof on November 25, 2026. Our independent proof uses a finite certificate over 333 exponent patterns. [Earlier proof](https://github.com/pablodrake/oeis-a251758)
+## Reproduce the checks
 
-For $n\ge2$, the sequence divides $n^2$ by the sum of products of consecutive divisors of $n$, rounding down. The proof replaces the ordered prime factors of a hypothetical smaller solution with the smallest available primes. This reduces the exclusion of every smaller input to a finite list. Lean checks the reduction, every pattern, and the value at the proposed first occurrence. [Formal proof](FrontierMath/OeisA251758.lean) · [Mathematical proof and provenance](research/oeis-a251758.md) · [Original question](https://oeis.org/A251758).
-
-## Verify
-
-Install [Elan](https://github.com/leanprover/elan). The repository pins Lean in `lean-toolchain`.
+Install [Elan](https://github.com/leanprover/elan). From the repository root, run `lake build`. The repository pins the Lean and mathlib versions. For an individual proof, its folder gives the module name and any additional certificate check. For example:
 
 ```sh
-lake build
-python3 tools/check_a401272.py
-python3 tools/check_a251758.py
-python3 tools/check_a251758_ratios.py
+lake build FrontierMath.OeisA397816
+lake env leanchecker FrontierMath.OeisA397816
+python3 tools/check_a398713.py
 ```
-
-The A401272 and A251758 certificates use kernel reduction. The Python scripts reproduce their finite computations independently.
-
-## Research record
-
-- The [survey](research/survey.md) links the [source inventory](research/catalog.csv), records priorities, and summarizes the Sol screening and Astra investigations.
-- For Erdős #677, the [gap argument](research/erdos-677-gap.md) proves a necessary gap greater than $k^{13/8}$ for sufficiently large block length $k$, improving the published exponent of $3/2-\eta$. The note also gives a quantitative bound on the gcd of two block LCMs. Lean verifies the [difference-window divisibility](FrontierMath/LcmWindow.lean) that underlies both estimates.
-- For OEIS A352178, explicit sets of 117 and 248 integers give 358 and 885 pairs with power-of-two sums, improving the construction table linked by OEIS by one and two pairs respectively. [Constructions and prior bounds](research/power-sum-pairs.md)
-- The [Q9 snake searches](tools/snake_search.md) exhaust two specified neighborhoods of 1,173 published seeds. The record of 191 edges stands after these searches.
-- The [weight-five packing experiments](research/packings.md) use published lower-bound witnesses and a seeded local search for larger constructions.

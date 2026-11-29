@@ -1,5 +1,8 @@
 # Open problem survey
 
+The [results tables](../README.md) track solved questions and partial results added after the initial screening. Each links to the original question and the current problem folder.
+
+
 Checked November 29, 2026. The [catalog](catalog.csv) is a mechanical inventory of overlapping sources. Open labels guide screening. Each selected claim needs a fresh status and statement check before claiming a resolution.
 
 | Source | Inventory and filter |

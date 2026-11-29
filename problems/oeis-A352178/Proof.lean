@@ -1,0 +1,1 @@
+../../FrontierMath/PowerSumPairs.lean

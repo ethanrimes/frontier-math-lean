@@ -9,6 +9,8 @@ import FrontierMath.OeisA394429
 import FrontierMath.OeisA396959
 import FrontierMath.OeisA397816
 import FrontierMath.OeisA398342
+import FrontierMath.OeisA398713Pratt
+import FrontierMath.Packing27OrderThree
 import FrontierMath.OeisA399084
 import FrontierMath.OeisA399610
 import FrontierMath.OeisA402613
