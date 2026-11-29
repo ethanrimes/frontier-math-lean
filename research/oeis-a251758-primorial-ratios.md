@@ -53,4 +53,4 @@ Thus this prefix has $R>1/z$, as required. [Dusart, Theorem 6.9](https://arxiv.o
 
 The crossing and the bound on each increase give a prefix with value $k$ in every case. The finite check and the cited explicit prime estimates are used in the written proof.
 
-Lean verifies the [single-insertion inequality](../FrontierMath/OeisA251758Insertion.lean) and the [Euler-product and crossing inequalities](../FrontierMath/OeisA251758Steps.lean). The finite search and the prime estimates enter the written theorem.
+Lean verifies the [single-insertion inequality](../FrontierMath/OeisA251758Insertion.lean) and the [Euler-product and crossing inequalities](../FrontierMath/OeisA251758Steps.lean). Lean also checks the step bound on the actual ordered divisors when a larger prime is appended. The finite search and the prime estimates enter the written theorem. [Prime-product step](../FrontierMath/OeisA251758PrefixStep.lean)

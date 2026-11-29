@@ -1,5 +1,6 @@
 import FrontierMath.LcmWindow
 import FrontierMath.OeisA251758
-import FrontierMath.OeisA251758Insertion
-import FrontierMath.OeisA251758Steps
+import FrontierMath.OeisA251758PrefixStep
 import FrontierMath.KnownPackings
+import FrontierMath.OeisA401272Total
+import FrontierMath.PowerSumPairs

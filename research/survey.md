@@ -19,6 +19,7 @@ The first pass screened statement shape, available exact verification and publis
 
 | Target | Work and outcome |
 | --- | --- |
+| **OEIS A401272** | The least odd term is 118,965 at index 239. Distinct-summand lower bounds reduce the infinite question to short intervals and explicit witnesses, all checked in Lean. Sol found the witness and exclusion, and Astra independently reviewed the argument. [Proof](oeis-a401272.md) |
 | **Wilson’s primorial-ratio conjecture for A251758** | Every positive value occurs at a product of consecutive primes beginning at the least prime at least that value. The proof combines a no-skip argument and Dusart’s estimates with a 33,608-pair integer check. The full proof is written out. [Proof](oeis-a251758-primorial-ratios.md) |
 | **OEIS A251758** | The first occurrence of 8 reduces to an exact certificate on compressed prime factors. The existing accepted OEIS Open benchmark proof explicitly skips value 8. The novelty check found an earlier exact Lean proof by Pablo Santana Torres, despite the upstream open labels. [Prior proof](https://github.com/pablodrake/oeis-a251758) [Original question](https://oeis.org/A251758) |
 | **Erdős #677** | Grouping large prime divisors by their multiples in two intervals rules out a gap at most $k^{13/8}$ for sufficiently large block length $k$. The exact difference-LCM divisibility is formalized. [Proof note](erdos-677-gap.md) |

@@ -2,6 +2,10 @@
 
 A research project for surveying open problems, searching for exact certificates, and verifying mathematical results in Lean.
 
+## The least odd term of OEIS A401272
+
+Bernard Schott asked for the least odd number in a sequence of minimum sums of distinct abundant numbers. It is **118,965**, attained at index **239**. The Lean proof gives a representation, rules out every smaller eligible sum at that index, and proves the lower bound for every odd term in the infinite sequence. The OEIS entry recorded an upper bound of 159,075. [Original question](https://oeis.org/A401272) · [Lean theorem](FrontierMath/OeisA401272.lean) · [Proof and reproduction](research/oeis-a401272.md)
+
 ## Wilson’s primorial-ratio conjecture
 
 For each positive integer $k$, some product of consecutive primes beginning at the least prime at least $k$ has A251758 value $k$. The proof bounds the change when adjoining one prime, uses explicit prime estimates to show that a prefix crosses the desired threshold, and checks the finite range with exact integer arithmetic. This broader existence result is independent of finding the earliest input with value 8. Lean verifies the [insertion bounds](FrontierMath/OeisA251758Insertion.lean) and the [floor-crossing criterion](FrontierMath/OeisA251758Steps.lean). The proof combines these ideas with a computational check and published estimates. [Proof](research/oeis-a251758-primorial-ratios.md) · [Finite check](tools/check_a251758_ratios.py).
@@ -18,15 +22,17 @@ Install [Elan](https://github.com/leanprover/elan). The repository pins Lean in 
 
 ```sh
 lake build
+python3 tools/check_a401272.py
 python3 tools/check_a251758.py
 python3 tools/check_a251758_ratios.py
 ```
 
-The Lean certificate uses kernel reduction and uses no proof produced by the Python script. The Python script independently reproduces the finite computation with exact integer arithmetic.
+The A401272 and A251758 certificates use kernel reduction. The Python scripts reproduce their finite computations independently.
 
 ## Research record
 
 - The [survey](research/survey.md) links the [source inventory](research/catalog.csv), records priorities, and summarizes the Sol screening and Astra investigations.
 - For Erdős #677, the [gap argument](research/erdos-677-gap.md) proves a necessary gap greater than $k^{13/8}$ for sufficiently large block length $k$, improving the published exponent of $3/2-\eta$. The note also gives a quantitative bound on the gcd of two block LCMs. Lean verifies the [difference-window divisibility](FrontierMath/LcmWindow.lean) that underlies both estimates.
+- For OEIS A352178, explicit sets of 117 and 248 integers give 358 and 885 pairs with power-of-two sums, improving the construction table linked by OEIS by one and two pairs respectively. [Constructions and prior bounds](research/power-sum-pairs.md)
 - The [Q9 snake searches](tools/snake_search.md) exhaust two specified neighborhoods of 1,173 published seeds. The record of 191 edges stands after these searches.
 - The [weight-five packing experiments](research/packings.md) use published lower-bound witnesses and a seeded local search for larger constructions.

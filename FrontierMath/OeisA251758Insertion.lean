@@ -73,9 +73,41 @@ def adjacentReciprocal : List Nat → Rat
   | a :: b :: xs => reciprocalProduct a b + adjacentReciprocal (b :: xs)
   | _ => 0
 
-private def insertSorted (x : Nat) : List Nat → List Nat
+def insertSorted (x : Nat) : List Nat → List Nat
   | [] => [x]
   | y :: ys => if x < y then x :: y :: ys else y :: insertSorted x ys
+
+theorem mem_insertSorted {x z : Nat} {xs : List Nat} :
+    z ∈ insertSorted x xs ↔ z = x ∨ z ∈ xs := by
+  induction xs with
+  | nil => simp [insertSorted]
+  | cons y ys ih =>
+    by_cases hxy : x < y
+    · simp [insertSorted, hxy]
+    · simp [insertSorted, hxy, ih, or_left_comm]
+
+theorem insertSorted_strict {x : Nat} {xs : List Nat}
+    (hs : xs.Pairwise (· < ·)) (hfresh : x ∉ xs) :
+    (insertSorted x xs).Pairwise (· < ·) := by
+  induction xs with
+  | nil => simp [insertSorted]
+  | cons y ys ih =>
+    obtain ⟨hyt, hys⟩ := List.pairwise_cons.mp hs
+    have hne : x ≠ y := fun heq => hfresh (heq ▸ List.mem_cons_self)
+    by_cases hxy : x < y
+    · rw [insertSorted, if_pos hxy]
+      refine List.pairwise_cons.mpr ⟨?_, hs⟩
+      intro z hz
+      rcases List.mem_cons.mp hz with rfl | hmem
+      · exact hxy
+      · exact Nat.lt_trans hxy (hyt z hmem)
+    · have hyx : y < x := by omega
+      rw [insertSorted, if_neg hxy]
+      refine List.pairwise_cons.mpr ⟨?_, ih hys (fun h => hfresh (List.mem_cons_of_mem _ h))⟩
+      intro z hz
+      rcases mem_insertSorted.mp hz with rfl | hm
+      · exact hyx
+      · exact hyt z hm
 
 /-- Inserting a fresh divisor above the first entry of the list increases the
 sum by at most the reciprocal product with any positive lower bound on that
@@ -135,7 +167,7 @@ private theorem reciprocalProduct_mul_square {n u v : Nat} (hn : 0 < n)
       (Rat.natCast_lt_natCast.mpr (Nat.pos_of_dvd_of_pos hu hn))
       (Rat.natCast_lt_natCast.mpr (Nat.pos_of_dvd_of_pos hv hn)))))
 
-private theorem adjacentReciprocal_mul_square {n : Nat} (hn : 0 < n) (xs : List Nat)
+theorem adjacentReciprocal_mul_square {n : Nat} (hn : 0 < n) (xs : List Nat)
     (hxs : ∀ d ∈ xs, d ∣ n) :
     adjacentReciprocal xs * ((n : Rat) * n) =
       (↑(adjacentSum (xs.map (n / ·))) : Rat) := by
