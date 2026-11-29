@@ -1,4 +1,8 @@
-# Order-three symmetry in a 32-block packing on 27 points
+# Symmetry of a 32-block packing on 27 points
+
+A packing of this size can have only a power of two as its coordinate automorphism group order. The order-five case uses a finite enumeration of developed blocks. [Exclusion of all odd prime orders](odd-order.md) · [Enumeration](check_order_five.py)
+
+## Order three
 
 A family of 32 five-element subsets of a 27-point set in which no pair is repeated cannot admit a permutation of order three preserving the family. This excludes one construction strategy for attaining the upper bound 32 in the published range 31–32 for A(27,8,5). The existence of a family of size 32 without this symmetry is still open in the sources checked. [Brouwer’s constant-weight code table](https://aeb.win.tue.nl/codes/Andw.html#d8)
 
