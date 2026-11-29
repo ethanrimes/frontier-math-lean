@@ -2,6 +2,14 @@
 
 A research project for surveying open problems, searching for exact certificates, and verifying mathematical results in Lean.
 
+## Further OEIS questions proved in Lean
+
+| Question | Result | Proof |
+|---|---|---|
+| [A399610](https://oeis.org/A399610) · Are there infinitely many terms? | Yes. A Pell recurrence constructs a term above every bound with both neighboring integers composite. One term is 64,129,416,966. | [Argument](research/oeis-a399610.md) · [Lean](FrontierMath/OeisA399610.lean) |
+| [A399084](https://oeis.org/A399084) · What are the lengths of the maximal decreasing runs? | Five initial singletons are followed by runs of lengths $m,1,m,1$ for each $m=2,3,\ldots$. | [Argument](research/oeis-a399084.md) · [Lean](FrontierMath/OeisA399084.lean) |
+| [A402613](https://oeis.org/A402613) · How fast do the triangular inventory row sums grow? | Their order is $\Theta(n^2)$. Explicit two-sided bounds leave open whether the ratio to $n^2$ converges. | [Argument](research/oeis-a402613.md) · [Lean](FrontierMath/OeisA402613.lean) |
+
 ## The least odd term of OEIS A401272
 
 Bernard Schott asked for the least odd number in a sequence of minimum sums of distinct abundant numbers. It is **118,965**, attained at index **239**. The Lean proof gives a representation, rules out every smaller eligible sum at that index, and proves the lower bound for every odd term in the infinite sequence. The OEIS entry recorded an upper bound of 159,075. [Original question](https://oeis.org/A401272) · [Lean theorem](FrontierMath/OeisA401272.lean) · [Proof and reproduction](research/oeis-a401272.md)
