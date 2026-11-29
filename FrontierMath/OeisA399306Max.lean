@@ -127,8 +127,8 @@ private lemma den_pos (n t : ℕ) (h : t < n) : 0 < denom n (t/2) :=
   Nat.mul_pos (by omega) (by omega)
 
 private lemma peak (n j : ℕ) (h : 2*j+1 ≤ n)
-    (hl : (n-(2*j+1))^2 < denom n j)
-    (hh : denom n j < (n-2*j)^2) (t : ℕ) (ht : t ≤ n) :
+    (hl : (n-(2*j+1))^2 ≤ denom n j)
+    (hh : denom n j ≤ (n-2*j)^2) (t : ℕ) (ht : t ≤ n) :
     walk n t ≤ walk n (2*j+1) := by
   by_cases hb : t ≤ 2*j+1
   · apply chain (walk n) hb
@@ -136,7 +136,7 @@ private lemma peak (n j : ℕ) (h : 2*j+1 ≤ n)
     have hn : s < n := by omega
     have hden := denom_mono n (s/2) j (by omega) (by omega)
     have hsq := Nat.pow_le_pow_left (show n-2*j ≤ n-s by omega) 2
-    have hm := Nat.mul_le_mul_left (walk n s) (hden.trans (hh.le.trans hsq))
+    have hm := Nat.mul_le_mul_left (walk n s) (hden.trans (hh.trans hsq))
     apply Nat.le_of_mul_le_mul_right _ (den_pos n s hn)
     rwa [walk_step n s hn]
   · apply chain (α := ℕᵒᵈ) (walk n) (by omega : 2*j+1 ≤ t)
@@ -145,7 +145,7 @@ private lemma peak (n j : ℕ) (h : 2*j+1 ≤ n)
     have hn : s < n := by omega
     have hden := denom_mono n j (s/2) (by omega) (by omega)
     have hsq := Nat.pow_le_pow_left (show n-s ≤ n-(2*j+1) by omega) 2
-    have hm := Nat.mul_le_mul_left (walk n s) (hsq.trans (hl.le.trans hden))
+    have hm := Nat.mul_le_mul_left (walk n s) (hsq.trans (hl.trans hden))
     apply Nat.le_of_mul_le_mul_right _ (den_pos n s hn)
     rwa [walk_step n s hn]
 
@@ -194,7 +194,7 @@ theorem nonSquareMaximum_of_gap (n y : ℕ) (hy : 0 < y) (h2 : 2*y ≤ n+1)
   rw [he2,hd] at hhi
   refine ⟨j,j+1,by omega,?_,not_square_at_peak n j hn hlo hhi⟩
   intro a b hab
-  have hh := (balance n a b hab).trans (peak n j hn hlo hhi (a+b) hab)
+  have hh := (balance n a b hab).trans (peak n j hn hlo.le hhi.le (a+b) hab)
   simpa only [walk,show (2*j+1)/2=j by omega,show (2*j+1+1)/2=j+1 by omega] using hh
 
 private lemma walk_even (n j : ℕ) : walk n (2*j) = ((n-j).choose j)^2 := by
@@ -247,5 +247,123 @@ theorem gap_of_nonSquareMaximum (n : ℕ) (hm : NonSquareMaximum n) :
       show n+1-(j+1)=n-j by omega,denom,Nat.mul_comm (j+1)] using l
   · simpa only [show n+1-2*(j+1)+1=n-2*j by omega,
       show n+1-(j+1)=n-j by omega,denom,Nat.mul_comm (j+1)] using u
+
+
+/-- The off-diagonal balanced pair at position j attains the original maximum. -/
+def IsOffPeak (n j : ℕ) : Prop :=
+  2*j+1 ≤ n ∧ ∀ a b, a+b ≤ n → score n a b ≤ score n j (j+1)
+
+def DiagonalTie (n : ℕ) : Prop :=
+  ∃ j, IsOffPeak n j ∧ score n j (j+1) = score n j j
+
+private lemma walk_odd (n j : ℕ) : walk n (2*j+1) = score n j (j+1) := by
+  simp only [walk, show (2*j+1)/2=j by omega, show (2*j+1+1)/2=j+1 by omega]
+
+private lemma offPeak_iff (n j : ℕ) (hn : 2*j+1 ≤ n) :
+    IsOffPeak n j ↔ (n-(2*j+1))^2 ≤ denom n j ∧ denom n j ≤ (n-2*j)^2 := by
+  constructor
+  · rintro ⟨_, h⟩
+    have hpeak (t : ℕ) (ht : t ≤ n) : walk n t ≤ walk n (2*j+1) := by
+      rw [walk_odd]
+      exact h _ _ (by omega : t/2+(t+1)/2 ≤ n)
+    have pos (t : ℕ) (ht : t ≤ n) : 0 < walk n t :=
+      Nat.mul_pos (Nat.choose_pos (by omega)) (Nat.choose_pos (by omega))
+    constructor
+    · by_cases he : 2*j+1=n
+      · simp [he]
+      have hr := walk_step n (2*j+1) (by omega)
+      rw [show (2*j+1)/2=j by omega] at hr
+      have hc := Nat.mul_le_mul_right (denom n j) (hpeak (2*j+1+1) (by omega))
+      rw [hr] at hc
+      exact Nat.le_of_mul_le_mul_left hc (pos _ hn)
+    · have hr := walk_step n (2*j) (by omega)
+      rw [show (2*j)/2=j by omega] at hr
+      have hc := Nat.mul_le_mul_right (denom n j) (hpeak (2*j) (by omega))
+      rw [hr] at hc
+      exact Nat.le_of_mul_le_mul_left hc (pos _ (by omega))
+  · rintro ⟨hl,hu⟩
+    refine ⟨hn,fun a b hab => ?_⟩
+    exact (balance n a b hab).trans ((peak n j hn hl hu _ hab).trans_eq (walk_odd n j))
+
+private lemma equal_previous (n j : ℕ) (hn : 2*j+1 ≤ n) :
+    score n j (j+1) = score n j j ↔ denom n j = (n-2*j)^2 := by
+  have h := walk_step n (2*j) (by omega)
+  rw [show 2*j/2=j by omega,walk_odd,show walk n (2*j) = score n j j by
+    simp only [walk,show (2*j)/2=j by omega,show (2*j+1)/2=j by omega]] at h
+  constructor
+  · intro he
+    rw [he] at h
+    exact Nat.eq_of_mul_eq_mul_left (Nat.mul_pos (Nat.choose_pos (by omega))
+      (Nat.choose_pos (by omega)) : 0 < score n j j) h
+  · intro he
+    rw [← he] at h
+    exact Nat.eq_of_mul_eq_mul_right (Nat.mul_pos (by omega) (by omega) : 0 < denom n j) h
+
+private lemma lower_ne (q y : ℕ) (hy : 0 < y) (h2 : 2*y ≤ q) :
+    (q-2*y)^2 ≠ y*(q-y) := by
+  intro he
+  let w := q-2*y
+  have hq : q=w+2*y := by dsimp [w]; omega
+  have hqy : q-y=w+y := by omega
+  change w^2 = y*(q-y) at he
+  rw [hqy] at he
+  have hsq : q^2=5*w^2 := by rw [hq]; nlinarith only [he]
+  have hw : w ≠ 0 := by intro hz; rw [hz] at he; simp at he; omega
+  have hf := congrArg (fun a : ℕ => a.factorization 5) hsq
+  simp only [Nat.factorization_mul (by decide : (5:ℕ) ≠ 0) (pow_ne_zero 2 hw),
+    Nat.factorization_pow, Finsupp.smul_apply, Finsupp.add_apply, smul_eq_mul,
+    Nat.prime_five.factorization_self] at hf
+  omega
+
+theorem diagonalTie_iff (n : ℕ) : DiagonalTie n ↔
+    ∃ y, 0<y ∧ 2*y ≤ n+1 ∧ (n+1-2*y+1)^2 = y*(n+1-y) := by
+  constructor
+  · rintro ⟨j,h,he⟩
+    have hn := h.1
+    have hh := (equal_previous n j hn).mp he
+    refine ⟨j+1,by omega,by omega,?_⟩
+    simpa only [show n+1-2*(j+1)+1=n-2*j by omega,show n+1-(j+1)=n-j by omega,
+      denom,Nat.mul_comm (j+1)] using hh.symm
+  · rintro ⟨y,hy,h2,he⟩
+    obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hy.ne'
+    have hn : 2*j+1 ≤ n := by omega
+    have hh : (n-2*j)^2=denom n j := by
+      simpa only [show n+1-2*(j+1)+1=n-2*j by omega,show n+1-(j+1)=n-j by omega,
+        denom,Nat.mul_comm (j+1)] using he
+    refine ⟨j,(offPeak_iff n j hn).mpr ⟨?_,hh.symm.le⟩,(equal_previous n j hn).mpr hh.symm⟩
+    rw [← hh]
+    exact Nat.pow_le_pow_left (by omega) 2
+
+theorem tie_excludes_nonSquare {n : ℕ} (h : DiagonalTie n) : ¬ NonSquareMaximum n := by
+  rintro ⟨a,b,hab,hm,hs⟩
+  obtain ⟨j,⟨hj,hp⟩,he⟩ := h
+  have heq := Nat.le_antisymm (hp a b hab) (hm j (j+1) (by omega))
+  exact hs ⟨(n-j).choose j,heq.trans (he.trans (by simp [score,pow_two]))⟩
+
+theorem offPeak_iff_nonSquare_or_tie (n : ℕ) :
+    (∃ j, IsOffPeak n j) ↔ NonSquareMaximum n ∨ DiagonalTie n := by
+  constructor
+  · rintro ⟨j,hp⟩
+    have hn := hp.1
+    obtain ⟨hl,hu⟩ := (offPeak_iff n j hn).mp hp
+    rcases hu.lt_or_eq with hu | hu
+    · left
+      have hlow : (n+1-2*(j+1))^2 ≤ (j+1)*(n+1-(j+1)) := by
+        simpa only [show n+1-2*(j+1)=n-(2*j+1) by omega,show n+1-(j+1)=n-j by omega,
+          denom,Nat.mul_comm (j+1)] using hl
+      apply nonSquareMaximum_of_gap n (j+1) (by omega) (by omega)
+        (lt_of_le_of_ne hlow (lower_ne _ _ (by omega) (by omega)))
+      simpa only [show n+1-2*(j+1)+1=n-2*j by omega,show n+1-(j+1)=n-j by omega,
+        denom,Nat.mul_comm (j+1)] using hu
+    · exact Or.inr ⟨j,hp,(equal_previous n j hn).mpr hu⟩
+  · rintro (hs | ⟨j,hp,_⟩)
+    · obtain ⟨y,hy,h2,hl,hu⟩ := gap_of_nonSquareMaximum n hs
+      obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hy.ne'
+      refine ⟨j,(offPeak_iff n j (by omega)).mpr ⟨?_,?_⟩⟩
+      · simpa only [show n+1-2*(j+1)=n-(2*j+1) by omega,show n+1-(j+1)=n-j by omega,
+          denom,Nat.mul_comm (j+1)] using hl.le
+      · simpa only [show n+1-2*(j+1)+1=n-2*j by omega,show n+1-(j+1)=n-j by omega,
+          denom,Nat.mul_comm (j+1)] using hu.le
+    · exact ⟨j,hp⟩
 
 end FrontierMath.A399306
