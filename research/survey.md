@@ -28,7 +28,7 @@ The first pass screened statement shape, available exact verification and publis
 | **Erdős #677** | Grouping large prime divisors by their multiples in two intervals rules out a gap at most $k^{13/8}$ for sufficiently large block length $k$. The exact difference-LCM divisibility is formalized. [Proof note](erdos-677-gap.md) |
 | A(27,8,5) | Search for 32 by removing and rebuilding sets of blocks of the known 31. The target requires each point to occur six times on average up to a total deficit of two. [Bounds](https://aeb.win.tue.nl/codes/Andw.html#d8) |
 | A(30,8,5) | A 42-block packing would partition its uncovered pairs into a perfect matching. The design is a 5-GDD of type $2^{15}$, a possible exception in the existence theorem. A bounded order-three SAT search exhausted its budgets without reaching a decision. [5-GDD spectrum](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p001.pdf) |
-| A(39,8,5) | Search for 70 from the known 69. A 70-block design would have leave degree six at one point and degree two everywhere else. An order-three symmetry is constrained to six or nine fixed points. [Bounds](https://aeb.win.tue.nl/codes/Andw.html#d8) |
+| A(39,8,5) | Solved. An order-three construction fixing nine coordinates gives 70 words and meets the Johnson bound. Lean proves the optimum in the binary Hamming metric. [Certificate and proof](../problems/packing-39-8-5/) · [Previous bound](https://aeb.win.tue.nl/codes/Andw.html#d8) |
 | Q9 snake | Exact surgery searches exhausted two neighborhoods over 1,173 published seeds. No path of at least 192 edges appeared in these neighborhoods. [Reproduction](../tools/snake_search.md) |
 | Erdős #699 | The hypothesis asks for a prime $p\ge i$ common to two binomial coefficients. Existing computation and partial results make another direct search low priority. Check author claims and exact hypotheses before adopting any remaining regions. [Problem discussion](https://www.erdosproblems.com/699) |
 | Erdős #128 | Graphs admitting a homomorphism to $C_5$ have the conjectured sparse half by a direct weighted argument. Existing results cover this class. For larger templates, an optimum can be found among allocations with at most one partially used part by varying two partial coordinates along a line. [Known partial results](https://arxiv.org/abs/2104.09406) |
@@ -42,3 +42,11 @@ The first pass screened statement shape, available exact verification and publis
 | OEIS A107247 | A candidate prime obtained from an incorrect recurrence initialization was discarded after checking the indexed statement against the official terms. With the corrected recurrence no further probable prime appeared through index 1,200. [Sequence](https://oeis.org/A107247) |
 
 The harder structural or analytic conjectures remain in the inventory. Time spent on concrete certificates and exact reductions is an assessment of the prospects of these approaches in this run.
+
+## Candidates set aside after checking earlier proofs
+
+| Candidate | Prior result used in screening |
+|---|---|
+| A397790, uniqueness of the nearest prime square | The entry includes Jianing Song's July 13, 2026 Gaussian-integer argument excluding ties. The question about squaring the nearest prime is a separate conjecture. [Dated source](https://github.com/oeis/oeisdata/blob/6b5fcbcdef742e465f12f6805141455f6ca298eb/seq/A397/A397790.seq) |
+| A402341, valuation of the central coefficient | A public Lean proof of the stated valuation was available before this search. [Prior proof](https://www.trureturing.org/research/oeis-a402341-hussain-central-coefficient-valuation/) |
+| A383391, consecutive integers with abundant squares | Arbitrarily long runs of consecutive abundant numbers are classical. A run of five supplies four beginning at an odd index, and positive multiples of an abundant number are abundant. [Original entry](https://oeis.org/A383391) · [Erdős's result and reference](https://encyclopediaofmath.org/wiki/Abundant_number) |

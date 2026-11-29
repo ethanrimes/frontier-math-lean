@@ -2,6 +2,8 @@ import FrontierMath.LcmWindow
 import FrontierMath.OeisA251758
 import FrontierMath.OeisA251758PrefixStep
 import FrontierMath.KnownPackings
+import FrontierMath.Packing39Binary
+import FrontierMath.Packing39OddPrimes
 import FrontierMath.OeisA401272Total
 import FrontierMath.PowerSumPairs
 import FrontierMath.OeisA386776
